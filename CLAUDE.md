@@ -1,6 +1,6 @@
 # Übergabe für die nächste Session
 
-Stand 17.11.2026: LineageOS 15.1 ist als Versuch installiert (Bootloader entsperrt, alte Daten gelöscht), dazu F-Droid, Fennec mit uBlock Origin und vier Lesezeichen sowie KeePassDX. Am 17.11. wurden der Video-Chip (fehlende Herstellerbibliothek, Rechte auf `/dev/Vcodec`) und zram repariert; drei eigene Dateien liegen dafür in `/system`, siehe README unter „Tempo“. Ebenfalls am 17.11.: uBlock Origin neu installiert (war am 16.11. abends entfernt worden) und `/system/etc/hosts` durch die StevenBlack-Sperrliste ersetzt, siehe README unter „Werbung“. Einzelheiten stehen im [README](README.md) unter „Installation“. Die Fragen unter „Was noch niemand weiß“ sind beantwortet.
+Stand 17.11.2026: LineageOS 15.1 ist als Versuch installiert (Bootloader entsperrt, alte Daten gelöscht), dazu F-Droid, Fennec mit uBlock Origin und vier Lesezeichen sowie KeePassDX. Am 17.11. wurden der Video-Chip (fehlende Herstellerbibliothek, Rechte auf `/dev/Vcodec`) und zram repariert; drei eigene Dateien liegen dafür in `/system`, siehe docs/protokoll.md unter „Tempo“. Ebenfalls am 17.11.: uBlock Origin neu installiert (war am 16.11. abends entfernt worden) und `/system/etc/hosts` durch die StevenBlack-Sperrliste ersetzt, siehe docs/protokoll.md unter „Werbung“. Einzelheiten stehen in [docs/protokoll.md](docs/protokoll.md) unter „Installation“, die Kurzfassung im [README](README.md). Die Fragen unter „Was noch niemand weiß“ sind beantwortet.
 
 Nächste Schritte: Der Besitzer legt in KeePassDX seine Datenbank an; dann Bildschirmsperre setzen, Root-Zugriff und Android-Debugging abschalten. Nach jedem Neustart läuft `adb` wieder ohne Root; `adb root` geht nur, solange in den Entwickleroptionen „Root-Zugriff: Nur ADB“ eingestellt ist. Solange das Debugging an ist, funktioniert `adb` ohne Bestätigung am Gerät (`ro.adb.secure=0`); Fennec lässt sich so per `input tap` und `screencap` fernsteuern. Taugt LineageOS dem Besitzer nicht, kauft er ein Neugerät.
 
@@ -9,7 +9,7 @@ Sicherung und Werkzeug liegen außerhalb des Repositorys:
 - `C:\Education\m10-sicherung`: Komplettabbild, Einzelpartitionen, `SHA256SUMS.txt`
 - `C:\Education\m10-werkzeug`: mtkclient mit den Anpassungen aus `werkzeug/mtkclient-m10.patch`, eigene Python-Umgebung `venv`
 
-mtkclient immer mit `--serialport` aufrufen, ab dem zweiten Befehl einer Sitzung mit `M10_RESUME=2`. Einzelheiten und Stolpersteine stehen im README unter „Sicherung“.
+mtkclient immer mit `--serialport` aufrufen, ab dem zweiten Befehl einer Sitzung mit `M10_RESUME=2`. Einzelheiten und Stolpersteine stehen in docs/protokoll.md unter „Sicherung“.
 
 ## Was feststeht
 
@@ -33,9 +33,9 @@ Erst nach Punkt 6 und 7 steht fest, ob der LineageOS-Weg wirklich die bessere Wa
 
 ## Reihenfolge
 
-1. **Bestandsaufnahme** (verändert nichts): Fragen 1 bis 5 beantworten, Ergebnis ins README schreiben.
+1. **Bestandsaufnahme** (verändert nichts): Fragen 1 bis 5 beantworten, Ergebnis in docs/protokoll.md schreiben.
 2. **Sichern:** Den kompletten Speicher auslesen, bevor irgendetwas geschrieben wird. Die Firmware-Downloads von BQ sind vermutlich nicht mehr online, die eigene Sicherung ist dann die einzige Rückfallebene. Die Sicherung gehört auf den PC, nicht ins Repository.
-3. **Recherche:** Fragen 6 und 7. Quellen im README festhalten.
+3. **Recherche:** Fragen 6 und 7. Quellen in docs/protokoll.md festhalten.
 4. **Entscheidung** mit dem Besitzer, dann installieren und abspecken.
 5. **Absichern:** Bildschirmsperre, Verschlüsselung, keine Google-Dienste, automatische Browser-Updates.
 
