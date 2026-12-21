@@ -1,27 +1,27 @@
 # M10 Surftablet 🌍
 
-Ein altes BQ Aquaris M10 FHD (10 Zoll, 2 GB RAM) wird zum schlanken Surftablet für das Heimnetz: schnell, sicher, mit möglichst wenigen Apps.
+An old BQ Aquaris M10 FHD (10 inch, 2 GB RAM) becomes a lean browsing tablet for the home network: fast, secure, with as few apps as possible.
 
-**Stand (17.11.2026):** LineageOS 15.1 läuft als Versuch, dazu Firefox (Fennec) mit uBlock Origin, F-Droid und KeePassDX. H.264-Videos laufen über den Video-Chip, Werbung ist im Browser und systemweit gesperrt. Bildschirmsperre und das Abschalten des Debuggings stehen noch aus.
+**Status (2026-11-17):** LineageOS 15.1 is running as a trial, with Firefox (Fennec) plus uBlock Origin, F-Droid and KeePassDX. H.264 video runs on the video chip, ads are blocked in the browser and system-wide. Screen lock and turning off debugging are still to be done.
 
-## Warum LineageOS?
+## Why LineageOS?
 
-Die letzte Originalfirmware endet bei Android 6, dort bekommt kein Browser mehr Updates. Das inoffizielle LineageOS 15.1 (Android 8.1) ist der einzige Weg zu einem aktuellen Firefox. Der Preis: ein Build von 2021, SELinux nur im Protokollmodus, entsperrter Bootloader und ein Kernel ohne Updates. Deshalb ist das Tablet nur fürs Heimnetz gedacht, ohne Konten und ohne Bankgeschäfte.
+The last original firmware stops at Android 6, where no browser gets updates any more. The unofficial LineageOS 15.1 (Android 8.1) is the only way to a current Firefox. The price: a build from 2021, SELinux only in permissive mode, an unlocked bootloader and a kernel without updates. That is why the tablet is meant for the home network only, without accounts and without banking.
 
-## Was eingerichtet ist
+## What is set up
 
-| Bereich | Was |
+| Area | What |
 |---|---|
-| System | LineageOS 15.1 vom 06.09.2021, ohne Google-Dienste, 14 mitgelieferte Apps deaktiviert |
-| Browser | Fennec (Firefox aus F-Droid) mit uBlock Origin, Lesezeichen für Netflix, YouTube, ARD und ZDF |
-| Werbung | zusätzlich die Sperrliste [StevenBlack/hosts](https://github.com/StevenBlack/hosts) als `/system/etc/hosts` |
-| Tempo | Video-Chip repariert (fehlende Herstellerbibliothek, Gerätrechte) und 768 MB zram, Dateien in [`werkzeug/`](werkzeug/) |
-| Passwörter | KeePassDX |
+| System | LineageOS 15.1 of 2021-09-06, no Google services, 14 bundled apps disabled |
+| Browser | Fennec (Firefox from F-Droid) with uBlock Origin, bookmarks for Netflix, YouTube, ARD and ZDF |
+| Ads | additionally the [StevenBlack/hosts](https://github.com/StevenBlack/hosts) block list as `/system/etc/hosts` |
+| Speed | video chip fixed (missing vendor library, device permissions) and 768 MB zram, files in [`werkzeug/`](werkzeug/) |
+| Passwords | KeePassDX |
 
-## Pflege
+## Maintenance
 
-- **Apps aktualisieren:** in F-Droid die Paketquellen aktualisieren; Updates für Fennec und F-Droid müssen auf Android 8 einzeln bestätigt werden.
-- **Sperrliste aktualisieren** (Root-Zugriff „Nur ADB“ nötig):
+- **Update apps:** refresh the repositories in F-Droid; on Android 8, updates for Fennec and F-Droid have to be confirmed one by one.
+- **Update the block list** (needs root access set to "ADB only"):
 
   ```bash
   curl -sSfL -o hosts https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
@@ -30,13 +30,13 @@ Die letzte Originalfirmware endet bei Android 6, dort bekommt kein Browser mehr 
   adb shell "mount -o rw,remount /system && cp /data/local/tmp/hosts /system/etc/hosts && chmod 644 /system/etc/hosts && chcon u:object_r:system_file:s0 /system/etc/hosts && mount -o ro,remount /system && rm /data/local/tmp/hosts"
   ```
 
-- **Seite funktioniert nicht:** erst uBlock für diese Seite abschalten, dann die Adresse in der Sperrliste suchen.
-- **Zurück zum Original:** Der komplette Speicher ist gesichert (außerhalb des Repositorys); die Originalfirmware gibt es bei [bq-mtk/firmware_collection](https://github.com/bq-mtk/firmware_collection).
+- **A site does not work:** first turn off uBlock for that site, then look up the address in the block list.
+- **Back to the original:** the complete storage is backed up (outside the repository); the original firmware is available at [bq-mtk/firmware_collection](https://github.com/bq-mtk/firmware_collection).
 
-## Noch zu erledigen
+## Still to do
 
-1. In KeePassDX eine Datenbank mit Hauptpasswort anlegen.
-2. Bildschirmsperre setzen.
-3. In den Entwickleroptionen Root-Zugriff und USB-Debugging abschalten. Solange es an ist, hat jeder mit USB-Kabel vollen Zugriff.
+1. Create a database with a master password in KeePassDX.
+2. Set a screen lock.
+3. Turn off root access and USB debugging in the developer options. As long as debugging is on, anyone with a USB cable has full access.
 
-Wie alles ermittelt, installiert, repariert und gesichert wurde (mit Quellen, Befehlen und Stolpersteinen): [docs/protokoll.md](docs/protokoll.md).
+How everything was researched, installed, fixed and backed up (with sources, commands and pitfalls): [docs/protokoll.md](docs/protokoll.md) (German).
