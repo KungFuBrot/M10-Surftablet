@@ -43,7 +43,7 @@ Vor jedem Schritt, der auf das Tablet schreibt (Bootloader entsperren, flashen),
 
 ## Werkzeuge auf dem Entwicklungsrechner (Windows)
 
-Vom Schwesterprojekt [tierfon](https://github.com/KungFuBrot/tierfon) ist schon vorhanden:
+Vom Schwesterprojekt [tierfon](https://github.com/KungFuBrot/Tierfon) ist schon vorhanden:
 
 | Was | Wo |
 |---|---|

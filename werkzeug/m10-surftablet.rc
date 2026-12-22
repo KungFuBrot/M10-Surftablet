@@ -1,4 +1,4 @@
-# M10-Surftablet (github.com/KungFuBrot/m10-surftablet)
+# M10-Surftablet (github.com/KungFuBrot/M10-Surftablet)
 # 1. Video-Chip: der Decoderdienst (Gruppe camera) braucht Zugriff auf /dev/Vcodec
 # 2. RAM-Komprimierung (zram) einschalten
 on property:sys.boot_completed=1
